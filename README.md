@@ -25,6 +25,17 @@ A student-project starter application using HTML, CSS, JavaScript, Node.js, Expr
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before running `npm run seed-admin`.
 The sample admin email is `admin@example.com`; set a unique `ADMIN_PASSWORD` in `.env` before running the seed script. The script will not create an account when the password is missing.
 
+## Deploy to Render
+1. Push this project to a GitHub repository.
+2. In Render, create a **Blueprint** and select the repository. Render will read `render.yaml`.
+3. Before deploying, prepare an existing managed MySQL database. In its SQL console, select the application database and run `database.sql` without its initial `CREATE DATABASE` and `USE` statements if your provider does not allow those commands. The database user must be allowed to create and update tables; the app creates its session table at startup.
+4. Enter the database host, username, password, database name, and a unique admin email and strong admin password when Render prompts for the Blueprint's unsynced environment variables. Keep the credentials private; Render generates `SESSION_SECRET`.
+5. Once the database schema is loaded and the service is deployed, run `npm run seed-admin` from a terminal where `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` are set to the production values. You can use Render's **Shell** if it is available on your plan. On Windows PowerShell, use `npm.cmd run seed-admin` if the `npm` command is blocked by the execution policy.
+6. Check `https://<your-service>.onrender.com/health`; it should report `{"status":"ok","database":"connected"}`.
+
+The app requires a separate managed MySQL provider; the Blueprint only creates the Render web service. Before using real donor or patient data, address the production security and privacy items listed below. This educational prototype is not intended for real-world emergency or clinical use.
+
+# blood-donor
 ## Main API endpoints
 - `POST /api/auth/register` — create donor account and donor profile
 - `POST /api/auth/login` — sign in
